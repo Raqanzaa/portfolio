@@ -1,30 +1,40 @@
 import React, { useState, useEffect } from "react";
 
+const navItems = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "project", label: "Projects" },
+  { id: "journey", label: "Journey" },
+  { id: "skills", label: "Skills" },
+  { id: "contact", label: "Contact" },
+];
+
 const Navbar = () => {
   const [activeSection, setActiveSection] = useState("home");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'about', 'project', 'journey', 'skills', 'contact'];
-      const scrollPosition = window.scrollY + 50;
+      setScrolled(window.scrollY > 20);
+      const scrollPosition = window.scrollY + 120;
 
-      for (const section of sections) {
-        const element = document.getElementById(section);
+      for (const item of navItems) {
+        const element = document.getElementById(item.id);
         if (element) {
           const offsetTop = element.offsetTop;
           const offsetHeight = element.offsetHeight;
 
           if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            setActiveSection(section);
+            setActiveSection(item.id);
             break;
           }
         }
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const handleNavClick = (section) => {
@@ -33,142 +43,80 @@ const Navbar = () => {
     const element = document.getElementById(section);
     if (element) {
       window.scrollTo({
-        top: element.offsetTop,
-        behavior: 'smooth'
+        top: element.offsetTop - 64,
+        behavior: "smooth",
       });
     }
   };
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const getNavLinkClass = (section) => {
-    return `nav-link block py-2 px-3 rounded hover:bg-gray-100 md:hover:bg-transparent md:p-0 md:dark:hover:bg-transparent md:dark:hover:text-white ${
-      activeSection === section
-        ? "text-gray-900 font-semibold dark:text-white md:hover:text-gray-900"
-        : "text-gray-900 font-medium hover:text-gray-900 md:hover:text-gray-900 dark:text-gray-400"
-    }`;
-  };
-
   return (
-    <nav className="bg-white dark:bg-gray-900/80 fixed w-full z-20 top-0 start-0 border-b border-gray-200 dark:border-gray-600">
-      <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+    <nav
+      className={`fixed top-0 start-0 w-full z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-slate-950/80 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/20"
+          : "bg-slate-950/40 backdrop-blur-md border-b border-white/5"
+      }`}
+    >
+      <div className="max-w-6xl flex flex-wrap items-center justify-between mx-auto px-4 sm:px-6 py-3.5">
         <a
           href="#home"
-          className="flex items-center space-x-3 rtl:space-x-reverse"
+          className="flex items-center gap-2 group"
           onClick={(e) => {
             e.preventDefault();
             handleNavClick("home");
           }}
         >
-          <span className="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">
-            Raqanzaa.
+          <span className="h-2.5 w-2.5 rounded-full bg-teal-400 shadow-[0_0_12px_#2dd4bf] group-hover:scale-125 transition-transform" />
+          <span className="self-center text-xl sm:text-2xl font-bold tracking-tight text-white">
+            Raqanzaa<span className="text-teal-400">.</span>
           </span>
         </a>
-        
+
         <button
-          onClick={toggleMenu}
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
           type="button"
-          className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+          className="inline-flex items-center p-2 w-10 h-10 justify-center text-slate-300 rounded-xl md:hidden hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-teal-400/50 transition"
           aria-controls="navbar-sticky"
           aria-expanded={isMenuOpen}
         >
           <span className="sr-only">Open main menu</span>
-          <svg
-            className="w-5 h-5"
-            aria-hidden="true"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 17 14"
-          >
-            <path
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M1 1h15M1 7h15M1 13h15"
-            />
-          </svg>
+          {isMenuOpen ? (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          ) : (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          )}
         </button>
-        
+
         <div
-          className={`${isMenuOpen ? 'block' : 'hidden'} w-full md:block md:w-auto`}
+          className={`${isMenuOpen ? "block" : "hidden"} w-full md:block md:w-auto`}
           id="navbar-sticky"
         >
-          <ul className="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:bg-transparent md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 dark:bg-gray-800 md:dark:bg-transparent dark:border-gray-700">
-            <li>
-              <a
-                href="#home"
-                className={getNavLinkClass("home")}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick("home");
-                }}
-              >
-                Home
-              </a>
-            </li>
-            <li>
-              <a
-                href="#about"
-                className={getNavLinkClass("about")}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick("about");
-                }}
-              >
-                About
-              </a>
-            </li>
-            <li>
-              <a
-                href="#project"
-                className={getNavLinkClass("project")}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick("project");
-                }}
-              >
-                Project
-              </a>
-            </li>
-            <li>
-              <a
-                href="#journey"
-                className={getNavLinkClass("journey")}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick("journey");
-                }}
-              >
-                Journey
-              </a>
-            </li>
-            <li>
-              <a
-                href="#skills"
-                className={getNavLinkClass("skills")}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick("skills");
-                }}
-              >
-                Skills
-              </a>
-            </li>
-            <li>
-              <a
-                href="#contact"
-                className={getNavLinkClass("contact")}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick("contact");
-                }}
-              >
-                Contact
-              </a>
-            </li>
+          <ul className="flex flex-col p-3 md:p-0 mt-3 md:mt-0 font-medium rounded-2xl bg-slate-900/95 md:bg-transparent border border-white/10 md:border-0 md:flex-row md:items-center md:gap-1.5">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(item.id);
+                    }}
+                    className={`block px-3.5 py-2 rounded-xl text-sm transition-all duration-200 ${
+                      isActive
+                        ? "text-teal-300 bg-teal-400/10 border border-teal-400/20 font-semibold"
+                        : "text-slate-300 hover:text-white hover:bg-white/5 border border-transparent"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>

@@ -1,99 +1,108 @@
 import React, { useEffect } from "react";
-import AOS from 'aos';
-import 'aos/dist/aos.css';
+import AOS from "aos";
+import "aos/dist/aos.css";
 import profileMain from "../assets/profile.png";
-import ProfileCard from './animation/ProfileCard.jsx';
+import ProfileCard from "./animation/ProfileCard.jsx";
+
+const highlights = [
+  {
+    title: "Modern Frontend Engineering",
+    desc: "Building responsive, accessible, and interactive user interfaces with React, Tailwind CSS, and modern JavaScript.",
+  },
+  {
+    title: "Backend & API Architecture",
+    desc: "Designing structured server-side logic, relational databases (PostgreSQL/MySQL), and third-party REST API integrations.",
+  },
+  {
+    title: "Enterprise Systems (SIMRS)",
+    desc: "Hands-on experience developing Electronic Medical Records (ERM), BSrE digital signatures, and dynamic reporting.",
+  },
+  {
+    title: "AI-Augmented Workflow",
+    desc: "Combining solid programming fundamentals with AI-assisted workflows to ship clean, maintainable code faster.",
+  },
+];
 
 const AboutSection = () => {
   useEffect(() => {
-    // Initialize AOS with settings that allow animations to repeat
     AOS.init({
-      duration: 800,
-      easing: 'ease-in-out',
-      once: false, // Allow animations to trigger multiple times
-      mirror: true
+      duration: 750,
+      easing: "ease-out-cubic",
+      once: true,
     });
   }, []);
 
-  return (
-    <section
-      id="about"
-      className="min-h-screen flex items-center justify-between px-6 md:px-9 py-6 md:py-20"
-      data-aos="fade-up"
-      data-aos-once="false"
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 
-          className="text-4xl font-bold text-center text-transparent dark:text-white mb-16 relative"
-          data-aos="fade-down"
-          data-aos-delay="100"
-          data-aos-once="false"
-        >
-          About <span className="text-teal-400">Me</span>
-        </h2>
+  const scrollToContact = () => {
+    const contactEl = document.getElementById("contact");
+    if (contactEl) {
+      window.scrollTo({
+        top: contactEl.offsetTop - 64,
+        behavior: "smooth",
+      });
+    }
+  };
 
-        <div className="flex flex-col md:flex-row items-center gap-12">
-          <div 
-            className="w-full md:w-1/3 flex justify-center mb-8 md:mb-0"
+  return (
+    <section id="about" className="py-20 md:py-28 px-2 sm:px-6 md:px-9">
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-14" data-aos="fade-down">
+          <span className="font-mono-code text-xs uppercase tracking-widest text-teal-400">
+            Get to know me
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mt-2">
+            About <span className="text-teal-400">Me</span>
+          </h2>
+        </div>
+
+        <div className="flex flex-col lg:flex-row items-center gap-12">
+          <div
+            className="w-full lg:w-5/12 flex justify-center"
             data-aos="zoom-in"
-            data-aos-delay="200"
-            data-aos-once="false"
+            data-aos-delay="150"
           >
             <ProfileCard
-              name=""
-              title=""
+              name="Ahmad Rozaq"
+              title="Full-Stack Web Developer"
               handle="Raqanzaa"
-              status="Online"
+              status="Available"
               contactText="Contact Me"
               avatarUrl={profileMain}
-              showUserInfo={false}
-              enableTilt={false}
-              onContactClick={() => console.log('Contact clicked')}
+              showUserInfo={true}
+              enableTilt={true}
+              onContactClick={scrollToContact}
             />
           </div>
-          <div 
-            className="flex-1"
-            data-aos="fade-left"
-            data-aos-delay="300"
-            data-aos-once="false"
-          >
-            <h3 
-              className="text-2xl font-semibold text-gray-800 dark:text-white mb-4"
-              data-aos="fade-right"
-              data-aos-delay="400"
-              data-aos-once="false"
-            >
-              Web Full-Stack Developer & AI Specialist
-            </h3>
-            <p 
-              className="text-gray-600 dark:text-gray-300 mb-4"
-              data-aos="fade-right"
-              data-aos-delay="450"
-              data-aos-once="false"
-            >
-              I build production-ready applications using AI as my coding
-              partner. With solid programming fundamentals, I leverage AI to:
-            </p>
-            <ul 
-              className="list-disc pl-6 text-gray-600 dark:text-gray-300 mb-4 space-y-2"
-              data-aos="fade-right"
-              data-aos-delay="500"
-              data-aos-once="false"
-            >
-              <li data-aos="fade-right" data-aos-delay="550">Generate and refine code with AI assistance</li>
-              <li data-aos="fade-right" data-aos-delay="600">Enhance development speed without compromising quality</li>
-              <li data-aos="fade-right" data-aos-delay="650">Verify and adapt AI outputs to real-world requirements</li>
-              <li data-aos="fade-right" data-aos-delay="700">Maintain clean architecture and best practices</li>
-            </ul>
-            <p 
-              className="text-gray-600 dark:text-gray-300"
-              data-aos="fade-right"
-              data-aos-delay="750"
-              data-aos-once="false"
-            >
-              This hybrid approach delivers efficient, maintainable solutions
-              that combine AI efficiency with developer expertise.
-            </p>
+
+          <div className="flex-1 space-y-6" data-aos="fade-left" data-aos-delay="200">
+            <div>
+              <h3 className="text-2xl sm:text-3xl font-bold text-white mb-3">
+                Full-Stack Web Developer
+              </h3>
+              <p className="text-slate-300 leading-relaxed">
+                I build modern, production-ready web applications—from responsive React and Laravel
+                interfaces to enterprise backend systems such as{" "}
+                <span className="text-teal-300 font-medium">
+                  SIMRS at PT Indo Techno Medic
+                </span>
+                . My focus is writing clean, structured code that solves real-world problems
+                without sacrificing maintainability.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {highlights.map((item) => (
+                <div
+                  key={item.title}
+                  className="p-4 rounded-2xl bg-slate-900/60 backdrop-blur-md border border-white/10 hover:border-teal-400/35 transition-colors"
+                >
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span className="h-2 w-2 rounded-full bg-teal-400" />
+                    <h4 className="text-sm font-semibold text-white">{item.title}</h4>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
