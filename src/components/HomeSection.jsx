@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import profileMain from "../assets/pro-profile.png";
+import profileMain from "../assets/pro-profile.jpg";
 import TrueFocusText from "./animation/TrueFocusText.jsx";
 
 const HomeSection = () => {
@@ -16,12 +16,12 @@ const HomeSection = () => {
   return (
     <section
       id="home"
-      className="min-h-screen flex flex-col-reverse md:flex-row items-center justify-between gap-10 px-2 sm:px-6 md:px-9 pt-28 pb-16 md:py-24 text-slate-100"
+      className="md:min-h-screen flex flex-col-reverse md:flex-row items-center justify-center md:justify-between gap-7 sm:gap-9 md:gap-10 px-2 sm:px-6 md:px-9 pt-24 pb-12 md:py-24 text-slate-100"
     >
-      <div className="max-w-2xl lg:max-w-3xl">
+      <div className="max-w-2xl lg:max-w-3xl flex flex-col items-center md:items-start text-center md:text-left">
         {/* Status Pill */}
         <div
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-400/10 border border-teal-400/25 text-teal-300 text-xs sm:text-sm font-medium mb-5"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-400/10 border border-teal-400/25 text-teal-300 text-xs sm:text-sm font-medium mb-4 sm:mb-5"
           data-aos="fade-down"
           data-aos-delay="50"
         >
@@ -33,7 +33,7 @@ const HomeSection = () => {
         </div>
 
         <h1
-          className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 leading-tight"
+          className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-3 sm:mb-4 leading-tight"
           data-aos="fade-right"
           data-aos-delay="100"
         >
@@ -43,7 +43,7 @@ const HomeSection = () => {
           </span>
         </h1>
 
-        <div className="mb-6" data-aos="fade-right" data-aos-delay="200">
+        <div className="mb-5 sm:mb-6 flex justify-center md:justify-start" data-aos="fade-right" data-aos-delay="200">
           <TrueFocusText
             sentence="Full-Stack Web Developer"
             manualMode={false}
@@ -56,7 +56,7 @@ const HomeSection = () => {
         </div>
 
         <p
-          className="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl"
+          className="text-sm sm:text-lg text-slate-300 leading-relaxed mb-6 sm:mb-8 max-w-2xl"
           data-aos="fade-right"
           data-aos-delay="300"
         >
@@ -68,7 +68,7 @@ const HomeSection = () => {
 
         {/* CTA Buttons */}
         <div
-          className="flex flex-wrap items-center mb-8 gap-3 sm:gap-4"
+          className="flex flex-wrap items-center justify-center md:justify-start mb-6 sm:mb-8 gap-3 sm:gap-4"
           data-aos="fade-up"
           data-aos-delay="350"
         >
@@ -96,7 +96,7 @@ const HomeSection = () => {
 
         {/* Social Links */}
         <div
-          className="flex items-center gap-3"
+          className="flex items-center justify-center md:justify-start gap-3"
           data-aos="fade-up"
           data-aos-delay="450"
         >
@@ -120,7 +120,7 @@ const HomeSection = () => {
 
       {/* Hero Visual */}
       <div
-        className="relative w-56 h-56 sm:w-72 sm:h-72 lg:w-96 lg:h-96 flex-shrink-0"
+        className="relative w-44 h-44 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-96 lg:h-96 flex-shrink-0"
         data-aos="zoom-in"
         data-aos-delay="250"
       >
@@ -130,7 +130,7 @@ const HomeSection = () => {
             <img
               src={profileMain}
               alt="Ahmad Rozaq Ubaidillah"
-              className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              className="w-full h-full object-cover object-[50%_28%] hover:scale-105 transition-transform duration-500"
             />
           </div>
         </div>
